@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LIVE Fest">
+<title>Mi LIVE Fest 2026</title>
+<style>
+:root{
+  --bg:#0b0b10;--card:#16161f;--card2:#1e1e2a;--line:#2a2a38;--txt:#f5f5f8;--mut:#9b9bb0;
+  --pink:#fe2c55;--cyan:#25f4ee;--purple:#a78bfa;--ok:#34d399;--warn:#fbbf24;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink));display:grid;place-items:center;font-size:1.4rem;flex:none}
+header h1{font-size:1.15rem;margin:0}
+header p{margin:2px 0 0;color:var(--mut);font-size:.82rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:.95rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.mut{color:var(--mut);font-size:.82rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card2);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:1.45rem}
+.kpi span{font-size:.75rem;color:var(--mut)}
+
+/* Contador grande Quiéreme */
+.counter{text-align:center}
+.ring{position:relative;width:190px;height:190px;margin:4px auto 10px}
+.ring svg{transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .num{font-size:2.6rem;font-weight:800;line-height:1}
+.ring .of{color:var(--mut);font-size:.85rem;margin-top:4px}
+.btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pill{border:0;border-radius:999px;padding:12px 18px;font-size:1rem;font-weight:700;background:var(--card2);color:var(--txt);cursor:pointer;min-width:64px}
+.pill.main{background:var(--pink)}
+.pill:active{transform:scale(.96)}
+.status{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:.9rem}
+.status.ok{background:#34d39922;color:var(--ok)}
+.status.warn{background:#fbbf2422;color:var(--warn)}
+.status.bad{background:#fe2c5522;color:#ff8aa0}
+
+label{display:block;font-size:.8rem;color:var(--mut);margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:1rem;font-family:inherit}
+textarea{min-height:120px;font-size:.92rem;line-height:1.4}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:1rem;font-weight:700;background:var(--pink);color:#fff;margin-top:14px;cursor:pointer}
+.btn.sec{background:var(--card2);color:var(--txt)}
+.btn:active{opacity:.85}
+
+/* Checklist */
+.check{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--card2);margin-bottom:8px;cursor:pointer;user-select:none}
+.check .box{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:.9rem}
+.check.done .box{background:var(--ok);border-color:var(--ok);color:#000}
+.check.done span{color:var(--mut);text-decoration:line-through}
+
+/* Chart */
+.chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart .bar{width:100%;border-radius:6px 6px 2px 2px;background:var(--purple);min-height:3px}
+.chart .bar.ok{background:var(--ok)}
+.chart .bar.low{background:var(--pink)}
+.chart .d{font-size:.65rem;color:var(--mut)}
+.chart .goal{position:relative}
+
+/* Lista historial */
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .f{font-weight:600}
+.item .s{font-size:.8rem;color:var(--mut);margin-top:2px}
+.tag{font-size:.75rem;padding:4px 8px;border-radius:999px;font-weight:700}
+.tag.ok{background:#34d39922;color:var(--ok)}
+.tag.bad{background:#fe2c5522;color:#ff8aa0}
+.x{background:none;border:0;color:var(--mut);font-size:1.1rem;padding:4px 8px;cursor:pointer}
+
+/* Fans */
+.fan{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fan:last-child{border:0}
+.fan .n{flex:1;font-weight:600}
+.fan .c{font-size:.85rem;color:var(--mut)}
+.mini{border:0;background:var(--card2);color:var(--txt);border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+
+/* Plantillas */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:8px 14px;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--cyan);color:#000;border-color:var(--cyan);font-weight:700}
+
+/* Tabs */
+nav{position:fixed;left:0;right:0;bottom:0;background:#0b0b10ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px}
+nav button .i{font-size:1.35rem}
+nav button.on{color:var(--txt)}
+nav button.on .i{transform:scale(1.1)}
+section{display:none}
+section.on{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#fff;color:#000;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;transition:.25s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.streak{display:inline-flex;align-items:center;gap:6px;background:#fbbf2422;color:var(--warn);font-weight:700;padding:6px 12px;border-radius:999px;font-size:.85rem}
+
+/* Bienvenida */
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;display:none}
+.overlay.on{display:block}
+</style>
+</head>
+<body>
+
+<!-- Bienvenida (primera vez) -->
+<div class="overlay" id="welcome">
+  <div class="wrap" style="padding-top:40px">
+    <div class="avatar" style="width:72px;height:72px;font-size:2rem;margin:0 auto 16px">💜</div>
+    <h1 style="text-align:center;margin:0 0 6px">¡Hola! Vamos a configurar tu LIVE Fest</h1>
+    <p class="mut" style="text-align:center;margin:0 0 20px">Solo toma un minuto. Puedes cambiarlo después en Ajustes.</p>
+    <div class="card">
+      <label>¿Cómo te llamas en TikTok?</label>
+      <input id="wNombre" placeholder="Ej: Eliz">
+      <label>¿Cuántos corazones Quiéreme necesitas al día?</label>
+      <input id="wMeta" type="number" inputmode="numeric" placeholder="Ej: 50">
+      <label>¿Tienes una meta de puntos de ranking? (opcional)</label>
+      <input id="wPts" type="number" inputmode="numeric" placeholder="Ej: 100000">
+      <button class="btn" onclick="finBienvenida()">Empezar 🚀</button>
+    </div>
+    <p class="mut" style="text-align:center">Tip: en Chrome toca ⋮ → "Agregar a pantalla principal" para tenerla como app.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="avatar">💜</div>
+    <div style="flex:1">
+      <h1 id="hNombre">Mi LIVE Fest 2026</h1>
+      <p id="hSub">Liga de Poder · Liga de Fans</p>
+    </div>
+    <div class="streak" id="hRacha" title="Días seguidos cumpliendo la meta">🔥 0</div>
+  </header>
+
+  <!-- HOY -->
+  <section id="t-hoy" class="on">
+    <div class="card counter">
+      <h2 style="justify-content:center">❤️ Quiéreme de hoy</h2>
+      <div class="ring">
+        <svg width="190" height="190" viewBox="0 0 190 190">
+          <circle cx="95" cy="95" r="82" fill="none" stroke="#2a2a38" stroke-width="14"/>
+          <circle id="ringBar" cx="95" cy="95" r="82" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="515.2" stroke-dashoffset="515.2" style="transition:stroke-dashoffset .4s"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25f4ee"/><stop offset="1" stop-color="#fe2c55"/></linearGradient></defs>
+        </svg>
+        <div class="center"><div><div class="num" id="qNum">0</div><div class="of" id="qOf">de –</div></div></div>
+      </div>
+      <div class="btns">
+        <button class="pill" onclick="sumarQ(-1)">−1</button>
+        <button class="pill main" onclick="sumarQ(1)">+1 ❤️</button>
+        <button class="pill" onclick="sumarQ(5)">+5</button>
+        <button class="pill" onclick="sumarQ(10)">+10</button>
+      </div>
+      <div class="mut" style="margin-top:10px">O escribe el total: <input id="qManual" type="number" inputmode="numeric" style="display:inline-block;width:100px;padding:8px;margin-left:6px" onchange="setQ(this.value)"></div>
+      <div id="qStatus"></div>
+    </div>
+
+    <div class="card">
+      <h2>⚔️ Batalla más poderosa de hoy</h2>
+      <input id="pHoy" type="number" inputmode="numeric" placeholder="Puntos de la mejor batalla" onchange="setHoy('p',this.value)">
+      <p class="mut" style="margin:8px 0 0">Solo la mejor del día suma al ranking. Si haces otra mejor, reemplaza el número.</p>
+    </div>
+
+    <div class="card">
+      <h2>🎬 Videos de fans con #livefest2026</h2>
+      <div class="btns" style="justify-content:flex-start;align-items:center">
+        <button class="pill" onclick="sumarV(-1)">−1</button>
+        <div style="font-size:1.6rem;font-weight:800;min-width:50px;text-align:center" id="vNum">0</div>
+        <button class="pill main" onclick="sumarV(1)">+1</button>
+      </div>
+      <p class="mut" style="margin:8px 0 0" id="vNota"></p>
+    </div>
+
+    <div class="card">
+      <h2>✅ Checklist del día</h2>
+      <div id="checklist"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESO -->
+  <section id="t-prog">
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="kpi"><b id="kTotal">0</b><span>Puntos ranking acumulados</span></div>
+      <div class="kpi"><b id="kProm">0</b><span>Promedio mejor batalla</span></div>
+      <div class="kpi"><b id="kQProm">0</b><span>Promedio Quiéreme/día</span></div>
+      <div class="kpi"><b id="kDias">–</b><span>Días para Liga de Fans</span></div>
+    </div>
+    <div class="card" id="metaPtsCard">
+      <h2>🏆 Meta de ranking</h2>
+      <div class="mut" id="metaPtsTxt"></div>
+      <div style="height:12px;background:var(--card2);border-radius:8px;overflow:hidden;margin-top:8px"><div id="metaPtsBar" style="height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .4s"></div></div>
+    </div>
+    <div class="card">
+      <h2>📊 Quiéreme últimos 7 días</h2>
+      <div class="chart" id="chart"></div>
+      <p class="mut" style="margin:10px 0 0">🟢 meta cumplida · 🔴 bajo la meta</p>
+    </div>
+    <div class="card">
+      <h2>📅 Historial</h2>
+      <div id="hist"></div>
+    </div>
+  </section>
+
+  <!-- FANS -->
+  <section id="t-fans">
+    <div class="card">
+      <h2>💌 Mensajes para tus fans</h2>
+      <div class="chips" id="chips"></div>
+      <textarea id="msg"></textarea>
+      <button class="btn" onclick="copyText(document.getElementById('msg').value)">Copiar mensaje</button>
+    </div>
+    <div class="card">
+      <h2>⭐ Mis fans más fieles</h2>
+      <p class="mut" style="margin:0 0 10px">Anota a quienes te apoyan para agradecerles en el LIVE.</p>
+      <div style="display:flex;gap:8px">
+        <input id="fanNom" placeholder="@usuario">
+        <button class="mini" style="padding:0 16px" onclick="addFan()">Agregar</button>
+      </div>
+      <div id="fans" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section id="t-aj">
+    <div class="card">
+      <h2>⚙️ Ajustes</h2>
+      <label>Tu nombre</label><input id="cNombre">
+      <label>Meta de Quiéreme por día</label><input id="cMetaQ" type="number" inputmode="numeric">
+      <label>Meta de puntos de ranking (opcional)</label><input id="cMetaPts" type="number" inputmode="numeric">
+      <label>Inicio de la Liga de Fans</label><input id="cFans" type="date">
+      <button class="btn" onclick="guardarCfg()">Guardar ajustes</button>
+    </div>
+    <div class="card">
+      <h2>📝 Editar un día anterior</h2>
+      <label>Fecha</label><input id="eFecha" type="date" onchange="cargarEdit()">
+      <div class="grid2">
+        <div><label>Quiéreme</label><input id="eQ" type="number" inputmode="numeric"></div>
+        <div><label>Batalla</label><input id="eP" type="number" inputmode="numeric"></div>
+      </div>
+      <label>Videos de fans</label><input id="eV" type="number" inputmode="numeric">
+      <button class="btn sec" onclick="guardarEdit()">Guardar día</button>
+    </div>
+    <div class="card">
+      <h2>💾 Respaldo</h2>
+      <p class="mut" style="margin:0">Tus datos se guardan en este teléfono. Copia el respaldo cada cierto tiempo y pégalo en tus notas o mándatelo por WhatsApp.</p>
+      <button class="btn sec" onclick="copyText(exportar())">Copiar respaldo</button>
+      <label>Restaurar (pega aquí un respaldo)</label>
+      <textarea id="restTxt" style="min-height:80px"></textarea>
+      <button class="btn sec" onclick="restaurar()">Restaurar</button>
+    </div>
+  </section>
+</div>
+
+<nav>
+  <button class="on" data-t="hoy"><span class="i">❤️</span>Hoy</button>
+  <button data-t="prog"><span class="i">📊</span>Progreso</button>
+  <button data-t="fans"><span class="i">💌</span>Fans</button>
+  <button data-t="aj"><span class="i">⚙️</span>Ajustes</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const K='livefest2026_v2';
+const CHECKS=['Hacer LIVE','Batalla fuerte del día','Recordar Quiéreme a los fans','Agradecer a los fans top','Anotar puntos aquí'];
+let S={cfg:{nombre:'',metaQ:0,metaPts:0,fans:'2026-12-09'},dias:{},fans:[],init:false};
+
+const $=id=>document.getElementById(id);
+const fmt=n=>(Number(n)||0).toLocaleString('es-CL');
+function hoyStr(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function load(){try{const s=localStorage.getItem(K);if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('⚠️ No se pudo guardar. Abre en Chrome.')}}
+function dia(f){f=f||hoyStr();if(!S.dias[f])S.dias[f]={q:0,p:0,v:0,c:[]};return S.dias[f]}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1600)}
+function vibrar(){try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+
+/* Tabs */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');$('t-'+b.dataset.t).classList.add('on');window.scrollTo(0,0);render();
+});
+
+/* Hoy */
+function sumarQ(n){const d=dia();const antes=d.q;d.q=Math.max(0,d.q+n);save();vibrar();render();
+  if(S.cfg.metaQ&&antes<S.cfg.metaQ&&d.q>=S.cfg.metaQ)toast('🎉 ¡Meta de Quiéreme cumplida!')}
+function setQ(v){dia().q=Math.max(0,+v||0);save();render();toast('Guardado ✅')}
+function sumarV(n){const d=dia();d.v=Math.max(0,d.v+n);save();vibrar();render()}
+function setHoy(k,v){dia()[k]=Math.max(0,+v||0);save();render();toast('Guardado ✅')}
+function toggleCheck(i){const d=dia();d.c=d.c||[];d.c[i]=!d.c[i];save();vibrar();render()}
+
+function racha(){
+  if(!S.cfg.metaQ)return 0;let n=0;const d=new Date();
+  const hoy=S.dias[hoyStr()];if(!(hoy&&hoy.q>=S.cfg.metaQ))d.setDate(d.getDate()-1);
+  while(true){const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());const f=x.toISOString().slice(0,10);
+    if(S.dias[f]&&S.dias[f].q>=S.cfg.metaQ){n++;d.setDate(d.getDate()-1)}else break}
+  return n}
+
+/* Mensajes */
+const PLANTILLAS={
+  'Quiéreme':n=>`💜 ¡Familia! Recuerden enviarme su corazón Quiéreme todos los días 🙏\nCada uno cuenta para mantenerme en mi categoría del LIVE Fest 2026.\n¡No me lo dejen! ❤️ — ${n}`,
+  'Liga de Fans':n=>`🏆 ¡Empieza la Liga de Fans del LIVE Fest 2026!\nPara votar por mí:\n1️⃣ Graba un video con el efecto del LIVE Fest\n2️⃣ Publícalo con #livefest2026\n3️⃣ ¡Listo! Tu video es tu voto 🙌\nGracias por estar siempre 💜 — ${n}`,
+  'Voy en LIVE':n=>`🔴 ¡Estoy en LIVE ahora! Hoy toca batalla fuerte para el ranking del LIVE Fest 💪\nLos espero, y no olviden su Quiéreme ❤️ — ${n}`,
+  'Gracias':n=>`🙏 Gracias a todos los que me apoyaron hoy. Cada Quiéreme, cada regalo y cada video suma muchísimo.\n¡Mañana seguimos con todo! 💜 — ${n}`
+};
+let plantilla='Quiéreme';
+function renderChips(){$('chips').innerHTML=Object.keys(PLANTILLAS).map(k=>`<button class="chip ${k===plantilla?'on':''}" onclick="plantilla='${k}';renderChips()">${k}</button>`).join('');
+  $('msg').value=PLANTILLAS[plantilla](S.cfg.nombre||'')}
+
+/* Fans */
+function addFan(){const n=$('fanNom').value.trim();if(!n)return;S.fans.push({n:n.startsWith('@')?n:'@'+n,c:0});$('fanNom').value='';save();render()}
+function fanMas(i){S.fans[i].c++;save();vibrar();render()}
+function fanDel(i){if(confirm('¿Quitar a '+S.fans[i].n+'?')){S.fans.splice(i,1);save();render()}}
+
+/* Ajustes */
+function guardarCfg(){S.cfg.nombre=$('cNombre').value.trim();S.cfg.metaQ=+$('cMetaQ').value||0;S.cfg.metaPts=+$('cMetaPts').value||0;S.cfg.fans=$('cFans').value||'2026-12-09';save();render();toast('Ajustes guardados ✅')}
+function cargarEdit(){const f=$('eFecha').value;const d=S.dias[f]||{q:0,p:0,v:0};$('eQ').value=d.q;$('eP').value=d.p;$('eV').value=d.v}
+function guardarEdit(){const f=$('eFecha').value;if(!f){toast('Elige una fecha');return}const d=dia(f);d.q=+$('eQ').value||0;d.p=+$('eP').value||0;d.v=+$('eV').value||0;save();render();toast('Día guardado ✅')}
+function borrarDia(f){if(confirm('¿Borrar el '+f+'?')){delete S.dias[f];save();render()}}
+function exportar(){return 'LIVEFEST2026:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function restaurar(){try{const t=$('restTxt').value.trim().replace(/^LIVEFEST2026:/,'');const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o.dias)throw 0;S=o;save();render();$('restTxt').value='';toast('Respaldo restaurado ✅')}catch(e){toast('⚠️ Respaldo no válido')}}
+function copyText(t){const fb=()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copiado ✅')}catch(e){}ta.remove()};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado ✅')).catch(fb);else fb()}
+
+/* Bienvenida */
+function finBienvenida(){S.cfg.nombre=$('wNombre').value.trim();S.cfg.metaQ=+$('wMeta').value||0;S.cfg.metaPts=+$('wPts').value||0;S.init=true;save();$('welcome').classList.remove('on');render();toast('¡Listo! 💜')}
+
+/* Render */
+function render(){
+  const n=S.cfg.nombre;
+  $('hNombre').textContent=n?`LIVE Fest de ${n}`:'Mi LIVE Fest 2026';
+  const d=S.dias[hoyStr()]||{q:0,p:0,v:0,c:[]};
+  const meta=S.cfg.metaQ;
+  $('qNum').textContent=fmt(d.q);
+  $('qOf').textContent=meta?`de ${fmt(meta)}`:'define tu meta';
+  const pct=meta?Math.min(1,d.q/meta):0;
+  $('ringBar').style.strokeDashoffset=515.2*(1-pct);
+  let st='';
+  if(meta){const f=meta-d.q;
+    if(f<=0)st=`<div class="status ok">✅ ¡Meta cumplida! Llevas ${fmt(d.q)} hoy.</div>`;
+    else if(pct>=.75)st=`<div class="status warn">⚡ ¡Casi! Faltan ${fmt(f)} Quiéreme.</div>`;
+    else st=`<div class="status bad">💌 Faltan ${fmt(f)} Quiéreme. Buen momento para mandar un recordatorio a tus fans.</div>`}
+  $('qStatus').innerHTML=st;
+  if(document.activeElement!==$('qManual'))$('qManual').value='';
+  if(document.activeElement!==$('pHoy'))$('pHoy').value=d.p||'';
+  $('vNum').textContent=d.v;
+  const ini=new Date(S.cfg.fans+'T00:00:00');const faltan=Math.ceil((ini-new Date())/864e5);
+  $('vNota').textContent=faltan>0?`La Liga de Fans empieza en ${faltan} día${faltan===1?'':'s'}. Cada video publicado es un voto.`:'🏆 ¡Liga de Fans activa! Cada video publicado es un voto.';
+  $('checklist').innerHTML=CHECKS.map((c,i)=>`<div class="check ${(d.c||[])[i]?'done':''}" onclick="toggleCheck(${i})"><div class="box">${(d.c||[])[i]?'✓':''}</div><span>${c}</span></div>`).join('');
+  $('hRacha').textContent='🔥 '+racha();
+
+  // Progreso
+  const fechas=Object.keys(S.dias).sort();
+  const total=fechas.reduce((a,f)=>a+(S.dias[f].p||0),0);
+  const conP=fechas.filter(f=>S.dias[f].p>0).length;
+  $('kTotal').textContent=fmt(total);
+  $('kProm').textContent=fmt(conP?Math.round(total/conP):0);
+  $('kQProm').textContent=fmt(fechas.length?Math.round(fechas.reduce((a,f)=>a+S.dias[f].q,0)/fechas.length):0);
+  $('kDias').textContent=faltan>0?faltan:'¡Activa!';
+  if(S.cfg.metaPts){$('metaPtsCard').style.display='';const p=Math.min(100,total/S.cfg.metaPts*100);
+    $('metaPtsTxt').textContent=`${fmt(total)} de ${fmt(S.cfg.metaPts)} puntos (${p.toFixed(1)}%)`;$('metaPtsBar').style.width=p+'%'}
+  else $('metaPtsCard').style.display='none';
+
+  const ult=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());ult.push(x.toISOString().slice(0,10))}
+  const max=Math.max(meta||1,...ult.map(f=>(S.dias[f]||{}).q||0));
+  const dn=['D','L','M','X','J','V','S'];
+  $('chart').innerHTML=ult.map(f=>{const q=(S.dias[f]||{}).q||0;const cls=meta?(q>=meta?'ok':'low'):'';
+    return `<div class="col"><div class="mut" style="font-size:.65rem">${q||''}</div><div class="bar ${cls}" style="height:${q/max*85}%"></div><div class="d">${dn[new Date(f+'T12:00').getDay()]}</div></div>`}).join('');
+
+  const rev=fechas.slice().reverse();
+  $('hist').innerHTML=rev.length?rev.map(f=>{const x=S.dias[f];const ok=meta&&x.q>=meta;
+    return `<div class="item"><div><div class="f">${new Date(f+'T12:00').toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short'})}</div>
+    <div class="s">❤️ ${fmt(x.q)} · ⚔️ ${fmt(x.p)} · 🎬 ${fmt(x.v)}</div></div>
+    <div style="display:flex;align-items:center;gap:6px">${meta?`<span class="tag ${ok?'ok':'bad'}">${ok?'Meta ✓':'Bajo'}</span>`:''}<button class="x" onclick="borrarDia('${f}')">✕</button></div></div>`}).join('')
+    :'<p class="mut" style="margin:0">Aún no hay días registrados.</p>';
+
+  // Fans
+  renderChips();
+  const orden=S.fans.map((f,i)=>({...f,i})).sort((a,b)=>b.c-a.c);
+  $('fans').innerHTML=orden.length?orden.map((f,k)=>`<div class="fan"><div style="width:22px;text-align:center">${k<3?['🥇','🥈','🥉'][k]:''}</div><div class="n">${f.n.replace(/</g,'&lt;')}</div><div class="c">❤️ ${f.c}</div><button class="mini" onclick="fanMas(${f.i})">+1</button><button class="x" onclick="fanDel(${f.i})">✕</button></div>`).join('')
+    :'<p class="mut" style="margin:8px 0 0">Todavía no agregas fans.</p>';
+
+  // Ajustes
+  if(!$('t-aj').contains(document.activeElement)){
+    $('cNombre').value=S.cfg.nombre||'';$('cMetaQ').value=S.cfg.metaQ||'';$('cMetaPts').value=S.cfg.metaPts||'';$('cFans').value=S.cfg.fans||'2026-12-09'}
+}
+
+load();
+if(!S.init)$('welcome').classList.add('on');
+$('eFecha').value=hoyStr();cargarEdit();
+render();
+// Si la app queda abierta y cambia el día, refresca
+setInterval(()=>{if(render._d!==hoyStr()){render._d=hoyStr();render()}},60000);render._d=hoyStr();
+</script>
+</body>
+</html>
